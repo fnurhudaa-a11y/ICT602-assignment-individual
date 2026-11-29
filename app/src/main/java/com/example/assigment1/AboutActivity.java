@@ -95,7 +95,7 @@ public class AboutActivity extends AppCompatActivity {
         });
     }
 
-    // Enlarge navigation icons
+    // Enlarge navigation icon
     private void enlargeNavigationIcon(TextView navigation) {
 
         String text = navigation.getText().toString();

@@ -79,21 +79,12 @@ public class AboutActivity extends AppCompatActivity {
             finish();
         });
 
-        // About page is already open
-        navAbout.setOnClickListener(v -> {
-            // No action needed
-        });
+
 
         // Make GitHub address clickable
         textGithub.setOnClickListener(v -> {
 
-            String website = textGithub.getText().toString().trim();
-
-            if (!website.startsWith("http://")
-                    && !website.startsWith("https://")) {
-
-                website = "https://" + website;
-            }
+            String website = "https://github.com/fnurhudaa-a11y/ICT602-assignment-individual";
 
             Intent browserIntent = new Intent(
                     Intent.ACTION_VIEW,

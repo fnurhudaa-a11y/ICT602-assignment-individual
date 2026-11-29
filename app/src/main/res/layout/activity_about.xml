@@ -138,7 +138,7 @@
                     android:id="@+id/textGithub"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="https://github.com/"
+                    android:text="https://github.com/fnurhudaa-a11y/ICT602-assignment-individual"
                     android:textSize="17sp"
                     android:textColor="#5B4037"
                     android:autoLink="web"

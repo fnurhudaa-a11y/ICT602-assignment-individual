@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/bg_card">
+
+    <!-- Dialog Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Tariff Rates"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#302923" />
+
+        <Button
+            android:id="@+id/buttonCloseTariff"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:text="×"
+            android:textSize="26sp"
+            android:textColor="#302923"
+            android:backgroundTint="#F0EBE8" />
+
+    </LinearLayout>
+
+    <!-- Description -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Domestic block tariff used by the calculator."
+        android:textSize="14sp"
+        android:textColor="#88776D"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Tariff 1 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:background="#FFFFFF">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="1 – 200 kWh"
+            android:textSize="14sp"
+            android:textColor="#302923" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RM 0.218 / kWh"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#302923" />
+
+    </LinearLayout>
+
+    <!-- Tariff 2 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:background="#F0EBE8">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="201 – 300 kWh"
+            android:textSize="14sp"
+            android:textColor="#302923" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RM 0.334 / kWh"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#302923" />
+
+    </LinearLayout>
+
+    <!-- Tariff 3 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:background="#FFFFFF">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="301 – 600 kWh"
+            android:textSize="14sp"
+            android:textColor="#302923" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RM 0.516 / kWh"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#302923" />
+
+    </LinearLayout>
+
+    <!-- Tariff 4 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:background="#F0EBE8">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="601 – 1000 kWh"
+            android:textSize="14sp"
+            android:textColor="#302923" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RM 0.546 / kWh"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#302923" />
+
+    </LinearLayout>
+
+    <!-- Got It Button -->
+    <Button
+        android:id="@+id/buttonGotIt"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginTop="18dp"
+        android:text="Got it"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#5B4037" />
+
+</LinearLayout>

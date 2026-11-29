@@ -3,6 +3,9 @@ package com.example.assigment1;
 import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -12,8 +15,12 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import java.text.DecimalFormat;
 import java.util.Calendar;
@@ -67,12 +74,41 @@ public class MainActivity extends AppCompatActivity {
     private final DecimalFormat moneyFormat =
             new DecimalFormat("0.00");
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Enable Edge-to-Edge display
+        EdgeToEdge.enable(this);
+
         setContentView(R.layout.activity_main);
 
+        // Handle Android system bars, following AboutActivity
+        ViewCompat.setOnApplyWindowInsetsListener(
+                findViewById(R.id.main), (v, insets) -> {
+
+                    Insets systemBars = insets.getInsets(
+                            WindowInsetsCompat.Type.systemBars()
+                    );
+
+                    v.setPadding(
+                            systemBars.left,
+                            systemBars.top,
+                            systemBars.right,
+                            systemBars.bottom
+                    );
+
+                    return insets;
+                });
+
         connectViews();
+
+        // Make Calculator navigation icons the same size
+        // as the About page
+        enlargeNavigationIcon(navCalculator);
+        enlargeNavigationIcon(navHistory);
+        enlargeNavigationIcon(navAbout);
 
         dataHelper = new DataHelper(this);
 
@@ -81,6 +117,7 @@ public class MainActivity extends AppCompatActivity {
         setupMainButtons();
         setupNavigation();
     }
+
 
     // Connect XML components
     private void connectViews() {
@@ -126,6 +163,31 @@ public class MainActivity extends AppCompatActivity {
         navAbout = findViewById(R.id.navAbout);
     }
 
+
+    // Enlarge navigation icons
+    // This is the same method used by AboutActivity
+    private void enlargeNavigationIcon(TextView navigation) {
+
+        String text = navigation.getText().toString();
+
+        SpannableString spannable = new SpannableString(text);
+
+        int newlinePosition = text.indexOf("\n");
+
+        if (newlinePosition != -1) {
+
+            spannable.setSpan(
+                    new RelativeSizeSpan(1.8f),
+                    0,
+                    newlinePosition,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+        }
+
+        navigation.setText(spannable);
+    }
+
+
     // Set up month selection
     private void setupMonthSelection() {
 
@@ -149,11 +211,11 @@ public class MainActivity extends AppCompatActivity {
                     updateMonthButtons();
 
                     clearCalculation();
-
                 }
             });
         }
     }
+
 
     // Update month button colours and availability
     private void updateMonthButtons() {
@@ -205,6 +267,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+
     // Quick unit selection
     private void setupQuickButtons() {
 
@@ -217,6 +280,7 @@ public class MainActivity extends AppCompatActivity {
         button750.setOnClickListener(v -> setUnits("750"));
     }
 
+
     private void setUnits(String value) {
 
         editTextUnits.setText(value);
@@ -225,6 +289,7 @@ public class MainActivity extends AppCompatActivity {
 
         clearCalculation();
     }
+
 
     // Calculate, save, clear and tariff buttons
     private void setupMainButtons() {
@@ -237,6 +302,7 @@ public class MainActivity extends AppCompatActivity {
 
         buttonTariff.setOnClickListener(v -> showTariffInformation());
     }
+
 
     // Electricity bill calculation
     private void calculateBill() {
@@ -265,6 +331,7 @@ public class MainActivity extends AppCompatActivity {
         } catch (NumberFormatException e) {
 
             editTextUnits.setError("Please enter a valid number.");
+
             return;
         }
 
@@ -320,6 +387,7 @@ public class MainActivity extends AppCompatActivity {
         scrollToResult();
     }
 
+
     // Progressive tariff calculation
     private double calculateTotalCharges(int units) {
 
@@ -354,6 +422,7 @@ public class MainActivity extends AppCompatActivity {
         return charges;
     }
 
+
     // Automatically scroll to the estimate card
     private void scrollToResult() {
 
@@ -386,6 +455,7 @@ public class MainActivity extends AppCompatActivity {
                     .start();
         });
     }
+
 
     // Save bill to SQLite database
     private void saveBill() {
@@ -431,6 +501,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+
     // Clear input and calculation
     private void clearAll() {
 
@@ -451,6 +522,7 @@ public class MainActivity extends AppCompatActivity {
         ).show();
     }
 
+
     // Clear only calculation results
     private void clearCalculation() {
 
@@ -464,6 +536,7 @@ public class MainActivity extends AppCompatActivity {
 
         hasCalculated = false;
     }
+
 
     // Display electricity tariff information
     private void showTariffInformation() {
@@ -481,9 +554,13 @@ public class MainActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle("Tariff Information")
                 .setMessage(message)
-                .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                .setPositiveButton(
+                        "OK",
+                        (dialog, which) -> dialog.dismiss()
+                )
                 .show();
     }
+
 
     // Bottom navigation
     private void setupNavigation() {
@@ -512,6 +589,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
     }
+
 
     @Override
     protected void onDestroy() {

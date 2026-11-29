@@ -1,4 +1,3 @@
-
 package com.example.assigment1;
 
 import android.content.Intent;
@@ -17,24 +16,31 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class AboutActivity extends AppCompatActivity {
 
+    // Bottom navigation
     private TextView navCalculator;
     private TextView navHistory;
     private TextView navAbout;
+
+    // GitHub website
     private TextView textGithub;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // Enable Edge-to-Edge display
         EdgeToEdge.enable(this);
 
         setContentView(R.layout.activity_about);
 
+        // Handle Android system bars
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.aboutMain), (v, insets) -> {
 
                     Insets systemBars = insets.getInsets(
-                            WindowInsetsCompat.Type.systemBars());
+                            WindowInsetsCompat.Type.systemBars()
+                    );
 
                     v.setPadding(
                             systemBars.left,
@@ -46,19 +52,24 @@ public class AboutActivity extends AppCompatActivity {
                     return insets;
                 });
 
+
         // Connect XML components
         navCalculator = findViewById(R.id.navCalculator);
         navHistory = findViewById(R.id.navHistory);
         navAbout = findViewById(R.id.navAbout);
+
         textGithub = findViewById(R.id.textGithub);
+
 
         // Enlarge navigation icons
         enlargeNavigationIcon(navCalculator);
         enlargeNavigationIcon(navHistory);
         enlargeNavigationIcon(navAbout);
 
+
         // Open Calculator page
         navCalculator.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     AboutActivity.this,
                     MainActivity.class
@@ -68,8 +79,10 @@ public class AboutActivity extends AppCompatActivity {
             finish();
         });
 
+
         // Open History page
         navHistory.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     AboutActivity.this,
                     HistoryActivity.class
@@ -80,11 +93,17 @@ public class AboutActivity extends AppCompatActivity {
         });
 
 
+        // About page is already open
+        navAbout.setOnClickListener(v -> {
+            // No action needed
+        });
 
-        // Make GitHub address clickable
+
+        // Open GitHub repository
         textGithub.setOnClickListener(v -> {
 
-            String website = "https://github.com/fnurhudaa-a11y/ICT602-assignment-individual";
+            String website =
+                    "https://github.com/fnurhudaa-a11y/ICT602-assignment-individual";
 
             Intent browserIntent = new Intent(
                     Intent.ACTION_VIEW,
@@ -93,9 +112,11 @@ public class AboutActivity extends AppCompatActivity {
 
             startActivity(browserIntent);
         });
+
     }
 
-    // Enlarge navigation icon
+
+    // Enlarge navigation icons
     private void enlargeNavigationIcon(TextView navigation) {
 
         String text = navigation.getText().toString();
@@ -116,4 +137,5 @@ public class AboutActivity extends AppCompatActivity {
 
         navigation.setText(spannable);
     }
+
 }
